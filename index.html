@@ -1,1 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How Healthy Is Your Sexual Digital Self?</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #24213a;
+      background: #f7f5fb;
+    }
 
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 2rem 1rem;
+    }
+
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    header, fieldset, #result {
+      background: #fff;
+      border: 1px solid #e7e2f0;
+      border-radius: 16px;
+      box-shadow: 0 4px 18px rgb(46 31 79 / 5%);
+    }
+
+    header {
+      padding: 2rem;
+      margin-bottom: 1.25rem;
+    }
+
+    h1 { margin-top: 0; }
+
+    .intro, .note {
+      color: #5e596b;
+      line-height: 1.6;
+    }
+
+    fieldset {
+      display: flow-root;
+      min-width: 0;
+      padding: 1.5rem;
+      margin: 1rem 0;
+    }
+
+    legend {
+      float: left;
+      width: 100%;
+      padding: 0 .4rem;
+      margin: 0 0 1rem;
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1.45;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+
+    .option {
+      display: flex;
+      gap: .7rem;
+      align-items: flex-start;
+      padding: .65rem .75rem;
+      margin: .35rem 0;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .option:hover { background: #f7f4fc; }
+
+    input[type="radio"] {
+      margin-top: .25rem;
+      accent-color: #6845a5;
+    }
+
+    button {
+      border: 0;
+      border-radius: 10px;
+      padding: .85rem 1.25rem;
+      background: #6845a5;
+      color: white;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:hover { background: #513584; }
+
+    button:focus-visible, input:focus-visible {
+      outline: 3px solid #bba8e3;
+      outline-offset: 3px;
+    }
+
+    #result {
+      margin-top: 1.5rem;
+      padding: 1.5rem;
+      border-left: 6px solid #6845a5;
+    }
+
+    #result h2 { margin-top: 0; }
+    #score { font-size: 1.2rem; font-weight: 700; }
+    #result-description { line-height: 1.6; }
+
+    @media (max-width: 520px) {
+      body { padding: 1rem .75rem; }
+      header, fieldset, #result { padding: 1.15rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>How Healthy Is Your Sexual Digital Self?</h1>
+      <p class="intro">
+        Reflect on how social media, online beauty standards, and digital attention
+        may affect the way you feel about yourself and your relationships. Choose
+        the answer that feels most like you.
+      </p>
+      <p class="note">
+        This is a reflection tool, not a clinical assessment. Your answers are
+        calculated in your browser and are not sent or saved.
+      </p>
+    </header>
+
+    <form id="assessment">
+      <fieldset>
+        <legend>1. You're scrolling through Instagram and see someone with what seems like the “perfect” body. What's your first reaction?</legend>
+        <label class="option"><input type="radio" name="q1" value="1" required> A. I admire them, then move on.</label>
+        <label class="option"><input type="radio" name="q1" value="2"> B. I briefly compare myself, but don't dwell on it.</label>
+        <label class="option"><input type="radio" name="q1" value="3"> C. I start noticing things I wish I could change about myself.</label>
+        <label class="option"><input type="radio" name="q1" value="4"> D. I feel insecure or dissatisfied with my own appearance, and try to make changes.</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>2. You post a photo, but it gets fewer likes than you expected. How do you feel?</legend>
+        <label class="option"><input type="radio" name="q2" value="1" required> A. It doesn't really bother me.</label>
+        <label class="option"><input type="radio" name="q2" value="2"> B. I'm a little disappointed, but I get over it.</label>
+        <label class="option"><input type="radio" name="q2" value="3"> C. I wonder if I looked unattractive in the photo.</label>
+        <label class="option"><input type="radio" name="q2" value="4"> D. I regret posting it and take it down.</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>3. When posting pictures of yourself, how often do you use filters or edit your appearance?</legend>
+        <label class="option"><input type="radio" name="q3" value="1" required> A. Rarely. I'm comfortable posting as I am.</label>
+        <label class="option"><input type="radio" name="q3" value="2"> B. Sometimes, mostly for fun or aesthetics.</label>
+        <label class="option"><input type="radio" name="q3" value="3"> C. Often, because I want to look more appealing.</label>
+        <label class="option"><input type="radio" name="q3" value="4"> D. Almost always. I feel uncomfortable posting without editing.</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>4. How often do you compare your appearance with people you see online?</legend>
+        <label class="option"><input type="radio" name="q4" value="1" required> A. Almost never.</label>
+        <label class="option"><input type="radio" name="q4" value="2"> B. Occasionally, but it doesn't affect me much.</label>
+        <label class="option"><input type="radio" name="q4" value="3"> C. Quite often, especially when I see people I consider attractive.</label>
+        <label class="option"><input type="radio" name="q4" value="4"> D. Almost every time I scroll through social media.</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>5. Do online beauty standards influence what you consider attractive?</legend>
+        <label class="option"><input type="radio" name="q5" value="1" required> A. Not really. I have my own preferences.</label>
+        <label class="option"><input type="radio" name="q5" value="2"> B. A little, but I don't feel pressured to follow them.</label>
+        <label class="option"><input type="radio" name="q5" value="3"> C. Yes. I sometimes feel like I need to meet those standards.</label>
+        <label class="option"><input type="radio" name="q5" value="4"> D. Definitely. I often feel that I need to look a certain way to be attractive.</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>6. When you're physically close to someone, how conscious are you of your appearance?</legend>
+        <label class="option"><input type="radio" name="q6" value="1" required> A. I'm comfortable and can focus on the moment.</label>
+        <label class="option"><input type="radio" name="q6" value="2"> B. Sometimes; it depends on the person.</label>
+        <label class="option"><input type="radio" name="q6" value="3"> C. I do get a bit self-conscious, but I can still focus.</label>
+        <label class="option"><input type="radio" name="q6" value="4"> D. I keep worrying about how the other person perceives me physically; it's difficult to feel comfortable.</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>7. When it comes to dating apps or online attention, how much does it affect how attractive you feel?</legend>
+        <label class="option"><input type="radio" name="q7" value="1" required> A. It doesn't determine how I see myself.</label>
+        <label class="option"><input type="radio" name="q7" value="2"> B. It can be flattering, but it isn't that important.</label>
+        <label class="option"><input type="radio" name="q7" value="3"> C. I sometimes question my attractiveness when I don't get attention.</label>
+        <label class="option"><input type="radio" name="q7" value="4"> D. Getting likes, matches, or attention strongly affects my confidence.</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>8. How much do these standards affect your relationships in real life (platonic or romantic)?</legend>
+        <label class="option"><input type="radio" name="q8" value="1" required> A. Not at all. They don't affect how I interact with or perceive other people.</label>
+        <label class="option"><input type="radio" name="q8" value="2"> B. A little. I occasionally feel self-conscious, but it rarely affects my relationships.</label>
+        <label class="option"><input type="radio" name="q8" value="3"> C. Quite a bit. I sometimes compare myself to others or feel pressured to meet certain standards to be liked or desired.</label>
+        <label class="option"><input type="radio" name="q8" value="4"> D. A lot. These standards affect my confidence, how I interact with others, or whether I feel worthy of affection.</label>
+      </fieldset>
+
+      <button type="submit">See my result</button>
+    </form>
+
+    <section id="result" aria-live="polite" aria-atomic="true" hidden>
+      <h2 id="result-title">Your result</h2>
+      <p id="score"></p>
+      <p id="result-description"></p>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById("assessment");
+    const result = document.getElementById("result");
+    const scoreElement = document.getElementById("score");
+    const titleElement = document.getElementById("result-title");
+    const descriptionElement = document.getElementById("result-description");
+
+    const resultBands = [
+      {
+        min: 8,
+        max: 13,
+        title: "Healthy & Grounded Digital Self",
+        description: "You engage with social media on your own terms without letting online beauty standards dictate your confidence, appearance, or relationships. You recognize that curated feeds don't define real-life worth, allowing you to show up authentically both online and in person."
+      },
+      {
+        min: 14,
+        max: 20,
+        title: "Mostly Balanced Digital Self",
+        description: "You occasionally compare yourself to people online or feel slight pressure around how you present yourself, which is completely normal. Overall, though, you keep a healthy boundary between social media validation and your real-life self-esteem."
+      },
+      {
+        min: 21,
+        max: 26,
+        title: "Pressured Digital Self",
+        description: "Online beauty standards and social validation noticeably influence how you view your appearance, how you post, and how comfortable you feel around others. You may find yourself second-guessing how you look or feeling pressured to measure up to curated ideals."
+      },
+      {
+        min: 27,
+        max: 32,
+        title: "Strained Digital Self",
+        description: "Social media comparisons and beauty standards are heavily impacting your self-image, confidence, and real-life connections. Taking a step back from appearance-focused feeds and curating who you follow could give you room to breathe and reconnect with yourself offline."
+      }
+    ];
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      if (!form.reportValidity()) return;
+
+      let total = 0;
+      for (let question = 1; question <= 8; question += 1) {
+        total += Number(form.elements[`q${question}`].value);
+      }
+
+      const band = resultBands.find(({ min, max }) => total >= min && total <= max);
+
+      scoreElement.textContent = `Your total score: ${total} out of 32`;
+      titleElement.textContent = band.title;
+      descriptionElement.textContent = band.description;
+      result.hidden = false;
+      result.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    form.addEventListener("reset", () => {
+      result.hidden = true;
+    });
+  </script>
+</body>
+</html>
